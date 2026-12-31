@@ -116,7 +116,7 @@ export default function Hero() {
 
               <figure className="portrait-frame relative aspect-[4/5] w-full">
                 <img
-                  src="/images/portrait.webp"
+                  src={`${import.meta.env.BASE_URL}images/portrait.webp`}
                   alt={`Portrait of ${profile.name} in a dark suit against a deep charcoal backdrop`}
                   width="1320"
                   height="1650"

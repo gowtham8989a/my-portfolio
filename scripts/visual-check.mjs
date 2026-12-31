@@ -11,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = path.join(root, 'screenshots')
 fs.mkdirSync(outDir, { recursive: true })
 
-const BASE = process.env.PORTFOLIO_URL || 'http://127.0.0.1:5173'
+const BASE = process.env.PORTFOLIO_URL || 'http://127.0.0.1:5173/my-portfolio/'
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const report = { url: BASE, generatedAt: new Date().toISOString(), views: {} }
 

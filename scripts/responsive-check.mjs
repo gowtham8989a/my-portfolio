@@ -11,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = path.join(root, 'screenshots')
 fs.mkdirSync(outDir, { recursive: true })
 
-const BASE = process.env.PORTFOLIO_URL || 'http://127.0.0.1:5173'
+const BASE = process.env.PORTFOLIO_URL || 'http://127.0.0.1:5173/my-portfolio/'
 const views = [
   { name: 'laptop-1366x768', width: 1366, height: 768 },
   { name: 'laptop-1280x720', width: 1280, height: 720 },

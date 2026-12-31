@@ -121,7 +121,7 @@ Live site: **https://gowtham-portfolio-c0dc6.web.app/** — Firebase Hosting, pr
 - **Base path:** `vite.config.js` sets `base: '/'` so assets resolve at the root `.web.app` domain. `index.html` asset URLs are rewritten by Vite, and the hero portrait prefixes `import.meta.env.BASE_URL`.
 - **Deploy:** `npm run deploy` runs `npm run build` via `predeploy`, then `firebase deploy --only hosting`. Or run `npm run build && firebase deploy --only hosting` directly. First-time setup on another machine: `npm install -g firebase-tools && firebase login`.
 - `og:url`, `og:image`, and the JSON-LD `url` in `index.html` point at the live Firebase URL; update them if you connect a custom domain.
-- **Legacy GitHub Pages:** an earlier build is still served at `https://gowtham8989a.github.io/my-portfolio/` from the `gh-pages` branch. It was built with `base: '/my-portfolio/'`; the project is now configured for the root domain (`base: '/'`), so re-running `gh-pages` with the current build would produce broken asset paths there. Use Firebase Hosting.
+- **Legacy GitHub Pages:** an earlier build may still be reachable from the `gh-pages` branch, but it is no longer the live site. It was built with `base: '/my-portfolio/'`, while the project now targets the root domain (`base: '/'`), so re-running `gh-pages` with the current build would produce broken asset paths. The live portfolio is **https://gowtham-portfolio-c0dc6.web.app/**.
 
 ### Launch checklist
 

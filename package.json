@@ -1,0 +1,31 @@
+{
+  "name": "my-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Editorial dark-mode developer portfolio of Gowtham Alagarsamy — AI & Data Science Developer.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "images": "node scripts/process-portrait.mjs",
+    "qa": "node scripts/visual-check.mjs",
+    "qa:responsive": "node scripts/responsive-check.mjs",
+    "qa:interactions": "node scripts/interaction-check.mjs",
+    "qa:a11y": "node scripts/a11y-check.mjs",
+    "qa:all": "npm run qa && npm run qa:responsive && npm run qa:interactions && npm run qa:a11y"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  }
+}

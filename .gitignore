@@ -1,0 +1,21 @@
+# dependencies
+node_modules
+
+# build output
+dist
+dist-ssr
+
+# visual QA artifacts
+screenshots
+
+# logs
+*.log
+npm-debug.log*
+
+# editor / system
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.local

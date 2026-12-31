@@ -8,6 +8,9 @@ dist-ssr
 # visual QA artifacts
 screenshots
 
+# firebase
+.firebase
+
 # logs
 *.log
 npm-debug.log*

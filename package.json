@@ -9,7 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist",
+    "deploy": "firebase deploy --only hosting",
     "images": "node scripts/process-portrait.mjs",
     "qa": "node scripts/visual-check.mjs",
     "qa:responsive": "node scripts/responsive-check.mjs",

@@ -10,7 +10,7 @@ import fs from 'node:fs'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = path.join(root, 'screenshots')
 fs.mkdirSync(outDir, { recursive: true })
-const BASE = process.env.PORTFOLIO_URL || 'http://127.0.0.1:5173/my-portfolio/'
+const BASE = process.env.PORTFOLIO_URL || 'http://127.0.0.1:5173'
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const results = {}

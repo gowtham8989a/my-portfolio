@@ -14,7 +14,7 @@ Built with **React 19**, **Vite 8**, and **Tailwind CSS v4** — no UI kit, no a
 
 ```bash
 npm install
-npm run dev        # http://127.0.0.1:5173/my-portfolio/
+npm run dev        # http://127.0.0.1:5173
 ```
 
 | Command | What it does |
@@ -22,7 +22,7 @@ npm run dev        # http://127.0.0.1:5173/my-portfolio/
 | `npm run dev` | Start the Vite dev server with HMR |
 | `npm run build` | Production build → `dist/` |
 | `npm run preview` | Serve the production build locally |
-| `npm run deploy` | Build and publish `dist/` to the `gh-pages` branch |
+| `npm run deploy` | Build and deploy `dist/` to Firebase Hosting (project `gowtham-portfolio-c0dc6`) |
 | `npm run images` | Rebuild `portrait.webp` / `portrait.jpg` from `assets/portrait-source.png` |
 | `npm run qa` | Visual QA at desktop / mobile / 320px → `screenshots/` + `report.json` |
 | `npm run qa:responsive` | Hero fold + overlap checks at 4 more viewports |
@@ -30,7 +30,7 @@ npm run dev        # http://127.0.0.1:5173/my-portfolio/
 | `npm run qa:a11y` | axe-core audit (WCAG 2.x A/AA + best practices) |
 | `npm run qa:all` | Everything above, in sequence |
 
-> The QA scripts use Playwright with your installed Google Chrome and expect the dev server on `http://127.0.0.1:5173/my-portfolio/` (override with `PORTFOLIO_URL`, e.g. the production preview or live Pages URL). Artifacts in `screenshots/` are git-ignored.
+> The QA scripts use Playwright with your installed Google Chrome and expect the dev server on `http://127.0.0.1:5173` (override with `PORTFOLIO_URL`, e.g. the production preview or the live Firebase Hosting URL). Artifacts in `screenshots/` are git-ignored.
 
 ---
 
@@ -115,18 +115,19 @@ src/
 
 ## Deploying
 
-Live site: **https://gowtham8989a.github.io/my-portfolio/** — GitHub Pages project page served from the `gh-pages` branch of [`gowtham8989a/my-portfolio`](https://github.com/gowtham8989a/my-portfolio).
+Live site: **https://gowtham-portfolio-c0dc6.web.app/** — Firebase Hosting, project `gowtham-portfolio-c0dc6` (source on [`gowtham8989a/my-portfolio`](https://github.com/gowtham8989a/my-portfolio), `main` branch).
 
-- **Source:** `main` branch. **Published output:** `gh-pages` branch (generated, do not edit by hand).
-- **Base path:** `vite.config.js` sets `base: '/my-portfolio/'` to match the repo name. `index.html` asset URLs are rewritten by Vite, and the hero portrait prefixes `import.meta.env.BASE_URL`, so the build works under the subpath.
-- **Deploy:** `npm run deploy` runs `npm run build` via `predeploy`, then pushes `dist/` to `gh-pages` with the `gh-pages` package.
-- `og:url` and `og:image` in `index.html` point at the live GitHub Pages URL; update them if you move to a custom domain (and drop `base` in `vite.config.js` if the site moves to the domain root).
+- **Firebase config:** `firebase.json` serves `dist/`, rewrites every route to `/index.html` (SPA), and ignores `firebase.json`, dotfiles, and `node_modules`. `.firebaserc` sets `gowtham-portfolio-c0dc6` as the default project.
+- **Base path:** `vite.config.js` sets `base: '/'` so assets resolve at the root `.web.app` domain. `index.html` asset URLs are rewritten by Vite, and the hero portrait prefixes `import.meta.env.BASE_URL`.
+- **Deploy:** `npm run deploy` runs `npm run build` via `predeploy`, then `firebase deploy --only hosting`. Or run `npm run build && firebase deploy --only hosting` directly. First-time setup on another machine: `npm install -g firebase-tools && firebase login`.
+- `og:url`, `og:image`, and the JSON-LD `url` in `index.html` point at the live Firebase URL; update them if you connect a custom domain.
+- **Legacy GitHub Pages:** an earlier build is still served at `https://gowtham8989a.github.io/my-portfolio/` from the `gh-pages` branch. It was built with `base: '/my-portfolio/'`; the project is now configured for the root domain (`base: '/'`), so re-running `gh-pages` with the current build would produce broken asset paths there. Use Firebase Hosting.
 
 ### Launch checklist
 
 1. Confirm email, LinkedIn URL, and education details in `src/data/portfolio.js`.
-2. `npm run build && npm run preview` — sanity check the production bundle at `http://127.0.0.1:4173/my-portfolio/`.
-3. `npm run deploy` — rebuilds and publishes to `gh-pages`; allow a minute for Pages to refresh.
+2. `npm run build && npm run preview` — sanity check the production bundle at `http://127.0.0.1:4173/`.
+3. `npm run deploy` — rebuilds and deploys to Firebase Hosting; the CLI prints `Deploy complete!` with the hosting URL.
 
 ## Credits
 
